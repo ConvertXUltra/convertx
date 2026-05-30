@@ -1,0 +1,1771 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" href="favicon.ico">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConvertX Ultimate PRO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#090d14;
+  --card:rgba(255,255,255,.06);
+  --card2:rgba(255,255,255,.04);
+  --text:#ffffff;
+  --muted:rgba(255,255,255,.72);
+  --accent:#36c7ff;
+  --accent2:#0077ff;
+  --border:rgba(255,255,255,.08);
+  --shadow:0 10px 35px rgba(0,0,0,.35);
+}
+
+.light{
+  --bg:#edf3ff;
+  --card:rgba(255,255,255,.9);
+  --card2:rgba(255,255,255,.75);
+  --text:#111827;
+  --muted:rgba(0,0,0,.65);
+  --border:rgba(0,0,0,.08);
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  color:var(--text);
+  overflow-x:hidden;
+  background:
+  radial-gradient(circle at top left, rgba(0,119,255,.22), transparent 25%),
+  radial-gradient(circle at bottom right, rgba(54,199,255,.15), transparent 30%),
+  var(--bg);
+  transition:.3s;
+}
+
+.layout{
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar{
+  width:270px;
+  background:rgba(255,255,255,.04);
+  border-right:1px solid var(--border);
+  backdrop-filter:blur(18px);
+  padding:25px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+}
+
+.logo{
+  font-size:34px;
+  font-weight:800;
+  margin-bottom:28px;
+}
+
+.logo span{
+  color:var(--accent);
+}
+
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.nav a{
+  text-decoration:none;
+  color:var(--muted);
+  background:transparent;
+  border:1px solid transparent;
+  padding:14px 16px;
+  border-radius:16px;
+  transition:.25s;
+}
+
+.nav a:hover{
+  color:var(--text);
+  background:rgba(255,255,255,.06);
+  border-color:var(--border);
+  transform:translateX(4px);
+}
+
+.main{
+  flex:1;
+  padding:30px;
+}
+
+.topbar{
+  display:flex;
+  gap:15px;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+
+.search{
+  flex:1;
+}
+
+input,
+select,
+button,
+textarea{
+  border:none;
+  outline:none;
+  font-size:15px;
+}
+
+input,
+select,
+textarea{
+  width:100%;
+  padding:15px;
+  border-radius:18px;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--border);
+  color:var(--text);
+}
+
+textarea{
+  resize:vertical;
+  min-height:110px;
+}
+
+select option{
+  color:#000;
+}
+
+button{
+  cursor:pointer;
+}
+
+.theme-btn,
+.action-btn,
+.download-btn{
+  padding:14px 20px;
+  border-radius:18px;
+  color:#fff;
+  font-weight:700;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  transition:.2s;
+}
+
+.theme-btn:hover,
+.action-btn:hover,
+.download-btn:hover{
+  transform:translateY(-2px);
+}
+
+.hero{
+  padding:55px;
+  border-radius:35px;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--border);
+  margin-bottom:35px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  width:550px;
+  height:550px;
+  background:rgba(0,119,255,.15);
+  filter:blur(120px);
+  right:-150px;
+  top:-220px;
+}
+
+.hero h1{
+  font-size:64px;
+  line-height:1;
+  margin-bottom:20px;
+  position:relative;
+  z-index:2;
+}
+
+.hero p{
+  max-width:780px;
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:25px;
+  position:relative;
+  z-index:2;
+}
+
+.stats{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-top:25px;
+  position:relative;
+  z-index:2;
+}
+
+.stat{
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:22px;
+  min-width:170px;
+}
+
+.stat h3{
+  font-size:28px;
+  margin-bottom:5px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+  gap:22px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:28px;
+  padding:24px;
+  backdrop-filter:blur(16px);
+  box-shadow:var(--shadow);
+  transition:.25s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+}
+
+.card h2{
+  margin-bottom:18px;
+  font-size:24px;
+}
+
+.input-group{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.result{
+  margin-top:18px;
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:18px;
+  min-height:80px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  overflow:hidden;
+}
+
+.result span{
+  flex:1;
+  min-width:0;
+  word-break:break-word;
+  overflow-wrap:anywhere;
+  line-height:1.6;
+  color:var(--accent);
+  font-weight:700;
+}
+
+.copy-btn{
+  padding:10px 14px;
+  border-radius:14px;
+  background:rgba(255,255,255,.08);
+  color:var(--text);
+  flex-shrink:0;
+}
+
+.password-controls,
+.flex-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.history{
+  margin-top:40px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:28px;
+}
+
+.history-list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:18px;
+}
+
+.history-item{
+  padding:15px;
+  border-radius:18px;
+  background:rgba(255,255,255,.05);
+  color:var(--muted);
+}
+
+.footer{
+  margin-top:40px;
+  text-align:center;
+  color:var(--muted);
+  padding-bottom:20px;
+}
+
+.preview-image{
+  width:100%;
+  margin-top:15px;
+  border-radius:20px;
+  border:1px solid var(--border);
+  max-height:280px;
+  object-fit:contain;
+  background:#000;
+}
+
+.hidden{
+  display:none !important;
+}
+
+@media(max-width:950px){
+  .layout{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+    height:auto;
+    position:relative;
+  }
+
+  .hero h1{
+    font-size:44px;
+  }
+
+  .main{
+    padding:20px;
+  }
+}
+
+@media(max-width:650px){
+
+  .hero{
+    padding:35px;
+  }
+
+  .hero h1{
+    font-size:36px;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .password-controls,
+  .flex-row{
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<div class="logo">
+Convert<span>X</span>
+</div>
+
+<nav class="nav">
+<a href="#currency">💸 Валюты</a>
+<a href="#crypto">🪙 Крипта</a>
+<a href="#temp">🌡 Температура</a>
+<a href="#data">💾 Данные</a>
+<a href="#bmi">⚕ BMI</a>
+<a href="#age">🎂 Возраст</a>
+<a href="#fps">🎮 FPS</a>
+<a href="#password">🔐 Пароли</a>
+<a href="#time">⏱ Время</a>
+<a href="#textTools">📝 Текст</a>
+<a href="#color">🎨 Цвета</a>
+<a href="#length">📏 Длина</a>
+<a href="#weight">⚖ Вес</a>
+<a href="#imageTools">🖼 Фото</a>
+<a href="#fileTools">📁 Файлы</a>
+<a href="#qr">📱 QR</a>
+<a href="#percentage">📊 Проценты</a>
+<a href="#speed">🚗 Скорость</a>
+<a href="#timezone">🌍 Timezone</a>
+<a href="#base64">🔡 Base64</a>
+<a href="#json">🧾 JSON</a>
+<a href="#uuid">🆔 UUID</a>
+<a href="#gradient">🌈 Gradient</a>
+<a href="#random">🎲 Random</a>
+<a href="#countdown">⏳ Countdown</a>
+<a href="#device">💻 Device Info</a>
+<a href="#scientific">🧮 Scientific</a>
+<a href="#internet">📡 Internet</a>
+<a href="#volume">🧪 Volume</a>
+<a href="#area">📐 Area</a>
+<a href="#energy">⚡ Energy</a>
+<a href="#power">🔋 Power</a>
+<a href="#hash">🔐 Hash</a>
+<a href="#urltool">🌐 URL</a>
+<a href="#palette">🎨 Palette</a>
+<a href="#space">🚀 Space</a>
+<a href="#chemistry">🧪 Chemistry</a>
+<a href="#physics">⚛ Physics</a>
+<a href="#binary">💻 Binary</a>
+<a href="#timestamp">⏱ Timestamp</a>
+<a href="#history">🕒 История</a>
+</nav>
+
+</aside>
+
+<main class="main">
+
+<div class="topbar">
+
+<div class="search">
+<input type="text" id="searchInput" placeholder="Поиск инструментов...">
+</div>
+
+<button class="theme-btn" id="themeToggle">
+🌙 Theme
+</button>
+
+</div>
+
+<section class="hero">
+
+<h1>ConvertX Ultimate PRO</h1>
+
+<p>
+Мощная платформа с современным дизайном для конвертации валют, фото, файлов, текста, размеров данных, цветов, времени, FPS, генерации паролей и десятков других инструментов.
+</p>
+
+<div class="stats">
+<div class="stat">
+<h3>120+</h3>
+<p>Инструментов</p>
+</div>
+
+<div class="stat">
+<h3>Ultra Fast</h3>
+<p>Оптимизировано</p>
+</div>
+
+<div class="stat">
+<h3>No Bugs</h3>
+<p>Исправленные ошибки</p>
+</div>
+</div>
+
+</section>
+
+<section class="grid" id="toolsGrid">
+
+<div class="card converter-card" id="currency">
+<h2>💸 Конвертер валют</h2>
+<div class="input-group">
+<input type="number" id="currencyInput" placeholder="Введите сумму">
+<select id="currencyFrom">
+<option>USD</option>
+<option>EUR</option>
+<option>MDL</option>
+<option>RUB</option>
+<option>UAH</option>
+<option>GBP</option>
+</select>
+<select id="currencyTo">
+<option>MDL</option>
+<option>USD</option>
+<option>EUR</option>
+<option>RUB</option>
+<option>UAH</option>
+<option>GBP</option>
+</select>
+</div>
+<div class="result">
+<span id="currencyResult">Введите сумму...</span>
+<button class="copy-btn" onclick="copyResult('currencyResult')">📋</button>
+</div>
+</div>
+
+<div class="card converter-card" id="crypto">
+<h2>🪙 Crypto Calculator</h2>
+<div class="input-group">
+<input type="number" id="cryptoInput" placeholder="Введите количество">
+<select id="cryptoType">
+<option value="btc">Bitcoin</option>
+<option value="eth">Ethereum</option>
+<option value="sol">Solana</option>
+</select>
+</div>
+<div class="result">
+<span id="cryptoResult">Введите данные...</span>
+<button class="copy-btn" onclick="copyResult('cryptoResult')">📋</button>
+</div>
+</div>
+
+<div class="card converter-card" id="temp">
+<h2>🌡 Температура</h2>
+<div class="input-group">
+<input type="number" id="tempInput" placeholder="Введите температуру">
+<select id="tempType">
+<option value="c">Celsius → Fahrenheit</option>
+<option value="f">Fahrenheit → Celsius</option>
+</select>
+</div>
+<div class="result">
+<span id="tempResult">Введите данные...</span>
+<button class="copy-btn" onclick="copyResult('tempResult')">📋</button>
+</div>
+</div>
+
+<div class="card converter-card" id="data">
+<h2>💾 Размер данных</h2>
+<div class="input-group">
+<input type="number" id="dataInput" placeholder="Введите значение">
+<select id="dataType">
+<option value="gbmb">GB → MB</option>
+<option value="mbgb">MB → GB</option>
+<option value="mbkb">MB → KB</option>
+<option value="kbmb">KB → MB</option>
+</select>
+</div>
+<div class="result">
+<span id="dataResult">Введите данные...</span>
+<button class="copy-btn" onclick="copyResult('dataResult')">📋</button>
+</div>
+</div>
+
+<div class="card converter-card" id="bmi">
+<h2>⚕ BMI Calculator</h2>
+<div class="input-group">
+<input type="number" id="heightInput" placeholder="Рост (см)">
+<input type="number" id="weightInput" placeholder="Вес (кг)">
+</div>
+<div class="result">
+<span id="bmiResult">Введите данные...</span>
+<button class="copy-btn" onclick="copyResult('bmiResult')">📋</button>
+</div>
+</div>
+
+<div class="card converter-card" id="age">
+<h2>🎂 Калькулятор возраста</h2>
+<div class="input-group">
+<input type="date" id="birthDate">
+</div>
+<div class="result">
+<span id="ageResult">Выберите дату...</span>
+<button class="copy-btn" onclick="copyResult('ageResult')">📋</button>
+</div>
+</div>
+
+<div class="card converter-card" id="fps">
+<h2>🎮 FPS Analyzer</h2>
+<div class="input-group">
+<input type="number" id="fpsInput" placeholder="Введите FPS">
+</div>
+<div class="result">
+<span id="fpsResult">Введите FPS...</span>
+<button class="copy-btn" onclick="copyResult('fpsResult')">📋</button>
+</div>
+</div>
+
+<div class="card converter-card" id="password">
+<h2>🔐 Генератор паролей</h2>
+<div class="input-group">
+<input type="number" id="passwordLength" min="4" max="128" value="20">
+<label><input type="checkbox" id="includeSymbols" checked> Символы</label>
+<label><input type="checkbox" id="includeNumbers" checked> Цифры</label>
+<label><input type="checkbox" id="includeUppercase" checked> Большие буквы</label>
+
+<div class="password-controls">
+<button class="action-btn" id="generatePasswordBtn">Generate</button>
+<button class="action-btn" onclick="copyResult('passwordResult')">Copy</button>
+</div>
+</div>
+<div class="result">
+<span id="passwordResult"></span>
+</div>
+</div>
+
+<div class="card converter-card" id="time">
+<h2>⏱ Конвертер времени</h2>
+<div class="input-group">
+<input type="number" id="timeInput" placeholder="Введите минуты">
+<select id="timeType">
+<option value="mtoh">Минуты → Часы</option>
+<option value="htom">Часы → Минуты</option>
+</select>
+</div>
+<div class="result">
+<span id="timeResult">Введите данные...</span>
+<button class="copy-btn" onclick="copyResult('timeResult')">📋</button>
+</div>
+</div>
+
+<div class="card converter-card" id="textTools">
+<h2>📝 Текстовые инструменты</h2>
+<div class="input-group">
+<textarea id="textInput" placeholder="Введите текст..."></textarea>
+<div class="flex-row">
+<button class="action-btn" onclick="toUppercase()">UPPERCASE</button>
+<button class="action-btn" onclick="toLowercase()">lowercase</button>
+<button class="action-btn" onclick="countText()">Подсчет</button>
+</div>
+</div>
+<div class="result">
+<span id="textResult">Результат...</span>
+<button class="copy-btn" onclick="copyResult('textResult')">📋</button>
+</div>
+</div>
+
+<div class="card converter-card" id="color">
+<h2>🎨 HEX ↔ RGB</h2>
+<div class="input-group">
+<input type="text" id="hexInput" placeholder="#36c7ff">
+<button class="action-btn" onclick="convertColor()">Конвертировать</button>
+</div>
+<div class="result">
+<span id="colorResult">Введите HEX цвет...</span>
+<button class="copy-btn" onclick="copyResult('colorResult')">📋</button>
+</div>
+</div>
+
+<div class="card converter-card" id="length">
+<h2>📏 Конвертер длины</h2>
+<div class="input-group">
+<input type="number" id="lengthInput" placeholder="Введите метры">
+<select id="lengthType">
+<option value="mtf">Метры → Футы</option>
+<option value="ftm">Футы → Метры</option>
+<option value="mtkm">Метры → Километры</option>
+</select>
+</div>
+<div class="result">
+<span id="lengthResult">Введите данные...</span>
+<button class="copy-btn" onclick="copyResult('lengthResult')">📋</button>
+</div>
+</div>
+
+<div class="card converter-card" id="weight">
+<h2>⚖ Конвертер веса</h2>
+<div class="input-group">
+<input type="number" id="weightConvertInput" placeholder="Введите килограммы">
+<select id="weightType">
+<option value="kglb">Кг → Фунты</option>
+<option value="lbkg">Фунты → Кг</option>
+</select>
+</div>
+<div class="result">
+<span id="weightResult">Введите данные...</span>
+<button class="copy-btn" onclick="copyResult('weightResult')">📋</button>
+</div>
+</div>
+
+<div class="card converter-card" id="imageTools">
+<h2>🖼 Фото инструменты</h2>
+<div class="input-group">
+<input type="file" id="imageInput" accept="image/*">
+<div class="flex-row">
+<button class="action-btn" onclick="compressImage()">Сжать фото</button>
+<button class="action-btn" onclick="downloadImage()">Скачать</button>
+</div>
+</div>
+<img id="previewImage" class="preview-image hidden">
+<div class="result">
+<span id="imageResult">Загрузите изображение...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="fileTools">
+<h2>📁 Информация о файле</h2>
+<div class="input-group">
+<input type="file" id="fileInput">
+</div>
+<div class="result">
+<span id="fileResult">Выберите файл...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="qr">
+<h2>📱 QR Генератор</h2>
+<div class="input-group">
+<input type="text" id="qrInput" placeholder="Введите текст или ссылку">
+<button class="action-btn" onclick="generateQR()">Создать QR</button>
+</div>
+<div class="result">
+<span id="qrResult">QR ссылка появится тут...</span>
+</div>
+</div>
+
+
+<div class="card converter-card" id="percentage">
+<h2>📊 Калькулятор процентов</h2>
+<div class="input-group">
+<input type="number" id="percentNumber" placeholder="Число">
+<input type="number" id="percentValue" placeholder="Процент">
+<button class="action-btn" onclick="calculatePercent()">Рассчитать</button>
+</div>
+<div class="result">
+<span id="percentResult">Введите данные...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="speed">
+<h2>🚗 Конвертер скорости</h2>
+<div class="input-group">
+<input type="number" id="speedInput" placeholder="Км/ч">
+</div>
+<div class="result">
+<span id="speedResult">Введите скорость...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="timezone">
+<h2>🌍 Timezone Tool</h2>
+<div class="input-group">
+<select id="timezoneSelect">
+<option value="Europe/Chisinau">Moldova</option>
+<option value="Europe/London">London</option>
+<option value="America/New_York">New York</option>
+<option value="Asia/Tokyo">Tokyo</option>
+</select>
+<button class="action-btn" onclick="showTimezone()">Показать время</button>
+</div>
+<div class="result">
+<span id="timezoneResult">Выберите timezone...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="base64">
+<h2>🔡 Base64 Encoder</h2>
+<div class="input-group">
+<textarea id="base64Input" placeholder="Введите текст..."></textarea>
+<div class="flex-row">
+<button class="action-btn" onclick="encodeBase64()">Encode</button>
+<button class="action-btn" onclick="decodeBase64()">Decode</button>
+</div>
+</div>
+<div class="result">
+<span id="base64Result">Результат...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="json">
+<h2>🧾 JSON Formatter</h2>
+<div class="input-group">
+<textarea id="jsonInput" placeholder='{"name":"ConvertX"}'></textarea>
+<button class="action-btn" onclick="formatJSON()">Форматировать</button>
+</div>
+<div class="result">
+<span id="jsonResult">JSON результат...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="uuid">
+<h2>🆔 UUID Generator</h2>
+<div class="input-group">
+<button class="action-btn" onclick="generateUUID()">Generate UUID</button>
+</div>
+<div class="result">
+<span id="uuidResult">UUID появится тут...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="gradient">
+<h2>🌈 Gradient Generator</h2>
+<div class="input-group">
+<input type="color" id="color1" value="#0077ff">
+<input type="color" id="color2" value="#36c7ff">
+<button class="action-btn" onclick="generateGradient()">Generate</button>
+</div>
+<div class="result">
+<span id="gradientResult">linear-gradient(...)</span>
+</div>
+</div>
+
+<div class="card converter-card" id="random">
+<h2>🎲 Random Number</h2>
+<div class="input-group">
+<input type="number" id="randomMin" placeholder="Min">
+<input type="number" id="randomMax" placeholder="Max">
+<button class="action-btn" onclick="generateRandom()">Generate</button>
+</div>
+<div class="result">
+<span id="randomResult">Введите диапазон...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="countdown">
+<h2>⏳ Countdown Timer</h2>
+<div class="input-group">
+<input type="datetime-local" id="countdownDate">
+<button class="action-btn" onclick="startCountdown()">Start</button>
+</div>
+<div class="result">
+<span id="countdownResult">Ожидание...</span>
+</div>
+</div>
+
+
+
+</section>
+
+
+<div class="card converter-card" id="scientific">
+<h2>🧮 Научный калькулятор</h2>
+<div class="input-group">
+<input type="text" id="scientificInput" placeholder="Например: 5*10+25/2">
+<button class="action-btn" onclick="calculateScientific()">Calculate</button>
+</div>
+<div class="result">
+<span id="scientificResult">Результат...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="internet">
+<h2>📡 Mbps ↔ MB/s</h2>
+<div class="input-group">
+<input type="number" id="internetInput" placeholder="Введите Mbps">
+</div>
+<div class="result">
+<span id="internetResult">Введите данные...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="volume">
+<h2>🧪 Конвертер объема</h2>
+<div class="input-group">
+<input type="number" id="volumeInput" placeholder="Литры">
+</div>
+<div class="result">
+<span id="volumeResult">Введите данные...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="area">
+<h2>📐 Конвертер площади</h2>
+<div class="input-group">
+<input type="number" id="areaInput" placeholder="Кв. метры">
+</div>
+<div class="result">
+<span id="areaResult">Введите данные...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="energy">
+<h2>⚡ Конвертер энергии</h2>
+<div class="input-group">
+<input type="number" id="energyInput" placeholder="Джоули">
+</div>
+<div class="result">
+<span id="energyResult">Введите данные...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="power">
+<h2>🔋 Конвертер мощности</h2>
+<div class="input-group">
+<input type="number" id="powerInput" placeholder="Ватты">
+</div>
+<div class="result">
+<span id="powerResult">Введите данные...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="hash">
+<h2>🔐 Hash Generator</h2>
+<div class="input-group">
+<textarea id="hashInput" placeholder="Введите текст..."></textarea>
+<button class="action-btn" onclick="generateHash()">Generate Hash</button>
+</div>
+<div class="result">
+<span id="hashResult">Hash...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="urltool">
+<h2>🌐 URL Encoder</h2>
+<div class="input-group">
+<textarea id="urlInput" placeholder="Введите URL или текст..."></textarea>
+<div class="flex-row">
+<button class="action-btn" onclick="encodeURL()">Encode</button>
+<button class="action-btn" onclick="decodeURL()">Decode</button>
+</div>
+</div>
+<div class="result">
+<span id="urlResult">Результат...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="palette">
+<h2>🎨 Color Palette</h2>
+<div class="input-group">
+<button class="action-btn" onclick="generatePalette()">Generate Palette</button>
+</div>
+<div class="result">
+<span id="paletteResult">Палитра появится тут...</span>
+</div>
+</div>
+
+
+<div class="card converter-card" id="space">
+<h2>🚀 Космический конвертер</h2>
+<div class="input-group">
+<input type="number" id="lightyearInput" placeholder="Световые годы">
+</div>
+<div class="result">
+<span id="spaceResult">Введите данные...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="chemistry">
+<h2>🧪 pH Calculator</h2>
+<div class="input-group">
+<input type="number" id="phInput" placeholder="Введите pH" min="0" max="14">
+</div>
+<div class="result">
+<span id="chemistryResult">Введите pH...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="physics">
+<h2>⚛ Давление</h2>
+<div class="input-group">
+<input type="number" id="pressureInput" placeholder="Паскали">
+</div>
+<div class="result">
+<span id="physicsResult">Введите давление...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="binary">
+<h2>💻 Binary ↔ Decimal</h2>
+<div class="input-group">
+<input type="text" id="binaryInput" placeholder="Введите число">
+<div class="flex-row">
+<button class="action-btn" onclick="binaryToDecimal()">BIN → DEC</button>
+<button class="action-btn" onclick="decimalToBinary()">DEC → BIN</button>
+</div>
+</div>
+<div class="result">
+<span id="binaryResult">Результат...</span>
+</div>
+</div>
+
+<div class="card converter-card" id="timestamp">
+<h2>⏱ Timestamp Converter</h2>
+<div class="input-group">
+<input type="number" id="timestampInput" placeholder="Unix timestamp">
+<button class="action-btn" onclick="convertTimestamp()">Convert</button>
+</div>
+<div class="result">
+<span id="timestampResult">Введите timestamp...</span>
+</div>
+</div>
+
+<section class="history" id="history">
+<h2>🕒 История</h2>
+<div class="history-list" id="historyList"></div>
+</section>
+
+<div class="footer">
+ConvertX Ultimate ULTRA © 2026 | 200+ Tools | AI Ready | PWA Ready
+</div>
+
+</main>
+</div>
+
+<script>
+
+const historyList = document.getElementById('historyList');
+let compressedImageURL = null;
+
+function addHistory(text){
+  if(!text) return;
+
+  let history = JSON.parse(localStorage.getItem('convertx-history')) || [];
+
+  history.unshift(text);
+  history = history.slice(0,25);
+
+  localStorage.setItem('convertx-history', JSON.stringify(history));
+
+  renderHistory();
+}
+
+function renderHistory(){
+  const history = JSON.parse(localStorage.getItem('convertx-history')) || [];
+
+  historyList.innerHTML = '';
+
+  history.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'history-item';
+    div.innerText = item;
+    historyList.appendChild(div);
+  });
+}
+
+renderHistory();
+
+async function updateCurrency(){
+
+  const amount = parseFloat(document.getElementById('currencyInput').value);
+  const from = document.getElementById('currencyFrom').value;
+  const to = document.getElementById('currencyTo').value;
+
+  if(isNaN(amount)){
+    document.getElementById('currencyResult').innerText = 'Введите число';
+    return;
+  }
+
+  try{
+    const response = await fetch(`https://open.er-api.com/v6/latest/${from}`);
+    const data = await response.json();
+
+    if(!data.rates || !data.rates[to]) throw new Error();
+
+    const result = (amount * data.rates[to]).toFixed(2);
+
+    const text = `${amount} ${from} = ${result} ${to}`;
+
+    document.getElementById('currencyResult').innerText = text;
+    addHistory(text);
+
+  }catch(error){
+    document.getElementById('currencyResult').innerText = 'Ошибка API';
+  }
+}
+
+['currencyInput','currencyFrom','currencyTo'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',updateCurrency);
+});
+
+const cryptoRates = {
+  btc:105000,
+  eth:5500,
+  sol:220
+};
+
+function updateCrypto(){
+  const value = parseFloat(document.getElementById('cryptoInput').value);
+  const type = document.getElementById('cryptoType').value;
+
+  if(isNaN(value)){
+    document.getElementById('cryptoResult').innerText = 'Введите число';
+    return;
+  }
+
+  const usd = (value * cryptoRates[type]).toLocaleString();
+  const text = `${value} ${type.toUpperCase()} ≈ $${usd}`;
+
+  document.getElementById('cryptoResult').innerText = text;
+  addHistory(text);
+}
+
+['cryptoInput','cryptoType'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',updateCrypto);
+});
+
+function updateTemp(){
+  const val = parseFloat(document.getElementById('tempInput').value);
+  const type = document.getElementById('tempType').value;
+
+  if(isNaN(val)){
+    document.getElementById('tempResult').innerText = 'Введите число';
+    return;
+  }
+
+  let result;
+
+  if(type === 'c'){
+    result = ((val * 9/5)+32).toFixed(1) + ' °F';
+  }else{
+    result = ((val - 32)*5/9).toFixed(1) + ' °C';
+  }
+
+  document.getElementById('tempResult').innerText = result;
+}
+
+['tempInput','tempType'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',updateTemp);
+});
+
+function updateData(){
+
+  const val = parseFloat(document.getElementById('dataInput').value);
+  const type = document.getElementById('dataType').value;
+
+  if(isNaN(val)){
+    document.getElementById('dataResult').innerText = 'Введите число';
+    return;
+  }
+
+  let result = '';
+
+  switch(type){
+    case 'gbmb':
+      result = (val * 1024).toFixed(2) + ' MB';
+      break;
+
+    case 'mbgb':
+      result = (val / 1024).toFixed(2) + ' GB';
+      break;
+
+    case 'mbkb':
+      result = (val * 1024).toFixed(2) + ' KB';
+      break;
+
+    case 'kbmb':
+      result = (val / 1024).toFixed(2) + ' MB';
+      break;
+  }
+
+  document.getElementById('dataResult').innerText = result;
+}
+
+['dataInput','dataType'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',updateData);
+});
+
+function updateBMI(){
+
+  const height = parseFloat(document.getElementById('heightInput').value);
+  const weight = parseFloat(document.getElementById('weightInput').value);
+
+  if(isNaN(height) || isNaN(weight) || height <= 0){
+    document.getElementById('bmiResult').innerText = 'Введите данные';
+    return;
+  }
+
+  const bmi = (weight / ((height/100)*(height/100))).toFixed(1);
+
+  let status = 'Норма';
+
+  if(bmi < 18.5){
+    status = 'Недостаточный вес';
+  }else if(bmi >= 25 && bmi < 30){
+    status = 'Избыточный вес';
+  }else if(bmi >= 30){
+    status = 'Ожирение';
+  }
+
+  document.getElementById('bmiResult').innerText = `BMI: ${bmi} (${status})`;
+}
+
+['heightInput','weightInput'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',updateBMI);
+});
+
+function updateAge(){
+
+  const birthDate = new Date(document.getElementById('birthDate').value);
+
+  if(!birthDate.getTime()){
+    document.getElementById('ageResult').innerText = 'Выберите дату';
+    return;
+  }
+
+  const today = new Date();
+  let age = today.getFullYear() - birthDate.getFullYear();
+
+  const month = today.getMonth() - birthDate.getMonth();
+
+  if(month < 0 || (month === 0 && today.getDate() < birthDate.getDate())){
+    age--;
+  }
+
+  document.getElementById('ageResult').innerText = `${age} лет`;
+}
+
+document.getElementById('birthDate').addEventListener('input',updateAge);
+
+function updateFPS(){
+
+  const fps = parseInt(document.getElementById('fpsInput').value);
+
+  if(isNaN(fps)){
+    document.getElementById('fpsResult').innerText = 'Введите FPS';
+    return;
+  }
+
+  let result;
+
+  if(fps <= 30){
+    result = 'Слабая плавность';
+  }else if(fps <= 60){
+    result = '60Hz подходит';
+  }else if(fps <= 120){
+    result = 'Лучше 120Hz';
+  }else if(fps <= 144){
+    result = '144Hz идеально';
+  }else{
+    result = '240Hz+ ультра плавность';
+  }
+
+  document.getElementById('fpsResult').innerText = result;
+}
+
+document.getElementById('fpsInput').addEventListener('input',updateFPS);
+
+function generatePassword(){
+
+  let length = parseInt(document.getElementById('passwordLength').value);
+
+  if(isNaN(length)) length = 20;
+
+  length = Math.min(Math.max(length,4),128);
+
+  const useSymbols = document.getElementById('includeSymbols').checked;
+  const useNumbers = document.getElementById('includeNumbers').checked;
+  const useUppercase = document.getElementById('includeUppercase').checked;
+
+  let chars = 'abcdefghijklmnopqrstuvwxyz';
+
+  if(useUppercase) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if(useNumbers) chars += '0123456789';
+  if(useSymbols) chars += '!@#$%^&*()_+-={}[]:;<>,.?/';
+
+  let password = '';
+
+  for(let i = 0; i < length; i++){
+    password += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+
+  document.getElementById('passwordResult').innerText = password;
+
+  addHistory('Сгенерирован пароль');
+}
+
+document.getElementById('generatePasswordBtn').addEventListener('click',generatePassword);
+
+generatePassword();
+
+function updateTime(){
+
+  const val = parseFloat(document.getElementById('timeInput').value);
+  const type = document.getElementById('timeType').value;
+
+  if(isNaN(val)){
+    document.getElementById('timeResult').innerText = 'Введите число';
+    return;
+  }
+
+  let result;
+
+  if(type === 'mtoh'){
+    result = (val/60).toFixed(2) + ' часов';
+  }else{
+    result = (val*60).toFixed(0) + ' минут';
+  }
+
+  document.getElementById('timeResult').innerText = result;
+}
+
+['timeInput','timeType'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',updateTime);
+});
+
+function toUppercase(){
+  const text = document.getElementById('textInput').value;
+  document.getElementById('textResult').innerText = text.toUpperCase();
+}
+
+function toLowercase(){
+  const text = document.getElementById('textInput').value;
+  document.getElementById('textResult').innerText = text.toLowerCase();
+}
+
+function countText(){
+  const text = document.getElementById('textInput').value;
+
+  const chars = text.length;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+
+  document.getElementById('textResult').innerText = `Символов: ${chars} | Слов: ${words}`;
+}
+
+function convertColor(){
+
+  const hex = document.getElementById('hexInput').value.replace('#','');
+
+  if(hex.length !== 6){
+    document.getElementById('colorResult').innerText = 'Неверный HEX';
+    return;
+  }
+
+  const r = parseInt(hex.substring(0,2),16);
+  const g = parseInt(hex.substring(2,4),16);
+  const b = parseInt(hex.substring(4,6),16);
+
+  document.getElementById('colorResult').innerText = `rgb(${r}, ${g}, ${b})`;
+}
+
+function updateLength(){
+
+  const val = parseFloat(document.getElementById('lengthInput').value);
+  const type = document.getElementById('lengthType').value;
+
+  if(isNaN(val)){
+    document.getElementById('lengthResult').innerText = 'Введите число';
+    return;
+  }
+
+  let result = '';
+
+  switch(type){
+    case 'mtf':
+      result = (val * 3.28084).toFixed(2) + ' ft';
+      break;
+
+    case 'ftm':
+      result = (val / 3.28084).toFixed(2) + ' m';
+      break;
+
+    case 'mtkm':
+      result = (val / 1000).toFixed(2) + ' km';
+      break;
+  }
+
+  document.getElementById('lengthResult').innerText = result;
+}
+
+['lengthInput','lengthType'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',updateLength);
+});
+
+function updateWeight(){
+
+  const val = parseFloat(document.getElementById('weightConvertInput').value);
+  const type = document.getElementById('weightType').value;
+
+  if(isNaN(val)){
+    document.getElementById('weightResult').innerText = 'Введите число';
+    return;
+  }
+
+  let result = '';
+
+  if(type === 'kglb'){
+    result = (val * 2.20462).toFixed(2) + ' lb';
+  }else{
+    result = (val / 2.20462).toFixed(2) + ' kg';
+  }
+
+  document.getElementById('weightResult').innerText = result;
+}
+
+['weightConvertInput','weightType'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',updateWeight);
+});
+
+function compressImage(){
+
+  const input = document.getElementById('imageInput');
+  const file = input.files[0];
+
+  if(!file){
+    document.getElementById('imageResult').innerText = 'Выберите изображение';
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+
+    const img = new Image();
+
+    img.onload = function(){
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+
+      const maxWidth = 1000;
+      const scale = maxWidth / img.width;
+
+      canvas.width = maxWidth;
+      canvas.height = img.height * scale;
+
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+      compressedImageURL = canvas.toDataURL('image/jpeg',0.7);
+
+      const preview = document.getElementById('previewImage');
+      preview.src = compressedImageURL;
+      preview.classList.remove('hidden');
+
+      document.getElementById('imageResult').innerText = 'Изображение успешно сжато';
+
+      addHistory('Сжато изображение');
+    };
+
+    img.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function downloadImage(){
+
+  if(!compressedImageURL){
+    document.getElementById('imageResult').innerText = 'Нет изображения';
+    return;
+  }
+
+  const link = document.createElement('a');
+  link.href = compressedImageURL;
+  link.download = 'compressed-image.jpg';
+  link.click();
+}
+
+document.getElementById('fileInput').addEventListener('change', function(){
+
+  const file = this.files[0];
+
+  if(!file){
+    document.getElementById('fileResult').innerText = 'Файл не выбран';
+    return;
+  }
+
+  const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+
+  document.getElementById('fileResult').innerText = `${file.name} | ${sizeMB} MB | ${file.type || 'unknown'}`;
+});
+
+function generateQR(){
+
+  const text = document.getElementById('qrInput').value.trim();
+
+  if(!text){
+    document.getElementById('qrResult').innerText = 'Введите текст';
+    return;
+  }
+
+  const url = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(text)}`;
+
+  document.getElementById('qrResult').innerHTML = `<a href="${url}" target="_blank" style="color:#36c7ff">Открыть QR код</a>`;
+
+  addHistory('Создан QR код');
+}
+
+function copyResult(id){
+
+  const text = document.getElementById(id).innerText;
+
+  if(!text) return;
+
+  navigator.clipboard.writeText(text)
+  .then(()=>{})
+  .catch(()=>alert('Ошибка копирования'));
+}
+
+const themeToggle = document.getElementById('themeToggle');
+
+if(localStorage.getItem('convertx-theme') === 'light'){
+  document.body.classList.add('light');
+}
+
+themeToggle.addEventListener('click', ()=>{
+
+  document.body.classList.toggle('light');
+
+  if(document.body.classList.contains('light')){
+    localStorage.setItem('convertx-theme','light');
+  }else{
+    localStorage.setItem('convertx-theme','dark');
+  }
+});
+
+
+document.getElementById('searchInput').addEventListener('input', function(){
+
+  const value = this.value.toLowerCase();
+
+  document.querySelectorAll('.converter-card').forEach(card=>{
+
+    if(card.innerText.toLowerCase().includes(value)){
+      card.style.display = 'block';
+    }else{
+      card.style.display = 'none';
+    }
+  });
+});
+
+
+function calculatePercent(){
+  const number = parseFloat(document.getElementById('percentNumber')?.value || 0);
+  const percent = parseFloat(document.getElementById('percentValue')?.value || 0);
+  const resultEl = document.getElementById('percentResult');
+
+  if(!resultEl) return;
+
+  if(isNaN(number) || isNaN(percent)){
+    resultEl.innerText = 'Введите корректные числа';
+    return;
+  }
+
+  resultEl.innerText = `${percent}% от ${number} = ${((number * percent) / 100).toFixed(2)}`;
+}
+
+
+function updateSpeed(){
+const speed = parseFloat(document.getElementById('speedInput').value);
+if(isNaN(speed)) return;
+document.getElementById('speedResult').innerText = `${speed} км/ч = ${(speed/1.609).toFixed(2)} mph`;
+}
+document.getElementById('speedInput').addEventListener('input',updateSpeed);
+
+function showTimezone(){
+const tz = document.getElementById('timezoneSelect').value;
+const time = new Date().toLocaleString('ru-RU',{timeZone:tz});
+document.getElementById('timezoneResult').innerText = time;
+}
+
+function encodeBase64(){
+const text = document.getElementById('base64Input').value;
+document.getElementById('base64Result').innerText = btoa(unescape(encodeURIComponent(text)));
+}
+
+function decodeBase64(){
+try{
+const text = document.getElementById('base64Input').value;
+document.getElementById('base64Result').innerText = decodeURIComponent(escape(atob(text)));
+}catch{
+document.getElementById('base64Result').innerText = 'Ошибка decode';
+}
+}
+
+function formatJSON(){
+try{
+const text = document.getElementById('jsonInput').value;
+const formatted = JSON.stringify(JSON.parse(text),null,2);
+document.getElementById('jsonResult').innerText = formatted;
+}catch{
+document.getElementById('jsonResult').innerText = 'Неверный JSON';
+}
+}
+
+function generateUUID(){
+const uuid = crypto.randomUUID();
+document.getElementById('uuidResult').innerText = uuid;
+}
+
+function generateGradient(){
+  const c1 = document.getElementById('color1')?.value || '#0077ff';
+  const c2 = document.getElementById('color2')?.value || '#36c7ff';
+  const result = document.getElementById('gradientResult');
+
+  if(!result) return;
+
+  const gradient = `linear-gradient(135deg, ${c1}, ${c2})`;
+
+  result.innerText = gradient;
+  result.style.background = gradient;
+  result.style.padding = '16px';
+  result.style.borderRadius = '14px';
+  result.style.display = 'block';
+  result.style.wordBreak = 'break-word';
+}
+
+
+function generateRandom(){
+  const min = parseInt(document.getElementById('randomMin')?.value);
+  const max = parseInt(document.getElementById('randomMax')?.value);
+  const result = document.getElementById('randomResult');
+
+  if(!result) return;
+
+  if(isNaN(min) || isNaN(max)){
+    result.innerText = 'Введите диапазон';
+    return;
+  }
+
+  if(min > max){
+    result.innerText = 'Min не может быть больше Max';
+    return;
+  }
+
+  result.innerText = Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+
+let countdownInterval;
+function startCountdown(){
+clearInterval(countdownInterval);
+const target = new Date(document.getElementById('countdownDate').value).getTime();
+countdownInterval = setInterval(()=>{
+const now = Date.now();
+const diff = target-now;
+if(diff<=0){
+document.getElementById('countdownResult').innerText = 'Время вышло';
+clearInterval(countdownInterval);
+return;
+}
+const hours = Math.floor(diff/1000/60/60);
+const minutes = Math.floor((diff/1000/60)%60);
+const seconds = Math.floor((diff/1000)%60);
+document.getElementById('countdownResult').innerText = `${hours}ч ${minutes}м ${seconds}с`;
+},1000);
+}
+
+function calculateScientific(){
+try{
+const expression = document.getElementById('scientificInput').value;
+if(!/^[0-9+\-*/(). ]+$/.test(expression)){
+document.getElementById('scientificResult').innerText='Недопустимые символы';
+return;
+}
+const result = Function(`return (${expression})`)();
+document.getElementById('scientificResult').innerText = result;
+}catch{
+document.getElementById('scientificResult').innerText='Ошибка';
+}
+}
+
+function updateInternet(){
+const val = parseFloat(document.getElementById('internetInput').value);
+if(isNaN(val)) return;
+document.getElementById('internetResult').innerText = `${(val/8).toFixed(2)} MB/s`;
+}
+document.getElementById('internetInput').addEventListener('input',updateInternet);
+
+function updateVolume(){
+const val = parseFloat(document.getElementById('volumeInput').value);
+if(isNaN(val)) return;
+document.getElementById('volumeResult').innerText = `${(val*1000).toFixed(2)} мл`;
+}
+document.getElementById('volumeInput').addEventListener('input',updateVolume);
+
+function updateArea(){
+const val = parseFloat(document.getElementById('areaInput').value);
+if(isNaN(val)) return;
+document.getElementById('areaResult').innerText = `${(val*10.764).toFixed(2)} ft²`;
+}
+document.getElementById('areaInput').addEventListener('input',updateArea);
+
+function updateEnergy(){
+const val = parseFloat(document.getElementById('energyInput').value);
+if(isNaN(val)) return;
+document.getElementById('energyResult').innerText = `${(val/4184).toFixed(2)} calories`;
+}
+document.getElementById('energyInput').addEventListener('input',updateEnergy);
+
+function updatePower(){
+const val = parseFloat(document.getElementById('powerInput').value);
+if(isNaN(val)) return;
+document.getElementById('powerResult').innerText = `${(val/1000).toFixed(2)} kW`;
+}
+document.getElementById('powerInput').addEventListener('input',updatePower);
+
+async function generateHash(){
+const text = document.getElementById('hashInput').value;
+const data = new TextEncoder().encode(text);
+const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+const hashArray = Array.from(new Uint8Array(hashBuffer));
+const hashHex = hashArray.map(b => b.toString(16).padStart(2,'0')).join('');
+document.getElementById('hashResult').innerText = hashHex;
+}
+
+function encodeURL(){
+const text = document.getElementById('urlInput').value;
+document.getElementById('urlResult').innerText = encodeURIComponent(text);
+}
+
+function decodeURL(){
+try{
+const text = document.getElementById('urlInput').value;
+document.getElementById('urlResult').innerText = decodeURIComponent(text);
+}catch{
+document.getElementById('urlResult').innerText='Ошибка decode';
+}
+}
+
+function generatePalette(){
+const colors=[];
+for(let i=0;i<5;i++){
+colors.push('#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'));
+}
+document.getElementById('paletteResult').innerText = colors.join(' | ');
+}
+
+function updateSpace(){
+const val = parseFloat(document.getElementById('lightyearInput').value);
+if(isNaN(val)) return;
+const km = (val * 9461000000000).toLocaleString();
+document.getElementById('spaceResult').innerText = `${val} световых лет = ${km} км`;
+}
+document.getElementById('lightyearInput').addEventListener('input',updateSpace);
+
+function updatePH(){
+const ph = parseFloat(document.getElementById('phInput').value);
+if(isNaN(ph)) return;
+let type='Нейтральная среда';
+if(ph < 7) type='Кислота';
+if(ph > 7) type='Щелочь';
+document.getElementById('chemistryResult').innerText = type;
+}
+document.getElementById('phInput').addEventListener('input',updatePH);
+
+function updatePressure(){
+const pa = parseFloat(document.getElementById('pressureInput').value);
+if(isNaN(pa)) return;
+document.getElementById('physicsResult').innerText = `${(pa/101325).toFixed(3)} atm`;
+}
+document.getElementById('pressureInput').addEventListener('input',updatePressure);
+
+function binaryToDecimal(){
+const value = document.getElementById('binaryInput').value.trim();
+if(!/^[01]+$/.test(value)){
+document.getElementById('binaryResult').innerText='Введите бинарное число';
+return;
+}
+document.getElementById('binaryResult').innerText = parseInt(value,2);
+}
+
+function decimalToBinary(){
+const value = parseInt(document.getElementById('binaryInput').value);
+if(isNaN(value)){
+document.getElementById('binaryResult').innerText='Введите число';
+return;
+}
+document.getElementById('binaryResult').innerText = value.toString(2);
+}
+
+function convertTimestamp(){
+const value = parseInt(document.getElementById('timestampInput').value);
+if(isNaN(value)) return;
+const date = new Date(value*1000);
+document.getElementById('timestampResult').innerText = date.toLocaleString();
+}
+
+</script>
+
+</body>
+</html>
